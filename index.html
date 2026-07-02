@@ -1,823 +1,427 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Felipe | Desenvolvedor Web</title>
-
+<title>Felipe Gonçalves — Desenvolvedor Front-End</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-
-/* ===== RESET ===== */
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    background:#050510;
-    color:white;
-    overflow-x:hidden;
-}
-
-/* ===== FUNDO ===== */
-
-body::before{
-    content:"";
-    position:fixed;
-    width:200%;
-    height:200%;
-    background:
-    radial-gradient(circle,
-    rgba(0,247,255,0.08) 1px,
-    transparent 1px);
-
-    background-size:40px 40px;
-    animation:fundo 20s linear infinite;
-    z-index:-1;
-}
-
-@keyframes fundo{
-    from{
-        transform:translate(0,0);
-    }
-
-    to{
-        transform:translate(-200px,-200px);
-    }
-}
-
-/* ===== HEADER ===== */
-
-header{
-    width:100%;
-    position:fixed;
-    top:0;
-    left:0;
-    z-index:1000;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    padding:20px 10%;
-
-    background:rgba(0,0,0,0.3);
-    backdrop-filter:blur(12px);
-
-    border-bottom:1px solid rgba(255,255,255,0.05);
-}
-
-.logo{
-    font-size:28px;
-    font-weight:700;
-    color:#00f7ff;
-    text-shadow:0 0 15px #00f7ff;
-}
-
-nav{
-    display:flex;
-    gap:25px;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    transition:0.3s;
-    position:relative;
-}
-
-nav a::after{
-    content:"";
-    width:0%;
-    height:2px;
-    background:#00f7ff;
-    position:absolute;
-    left:0;
-    bottom:-5px;
-    transition:0.3s;
-}
-
-nav a:hover::after{
-    width:100%;
-}
-
-nav a:hover{
-    color:#00f7ff;
-}
-
-/* ===== HERO ===== */
-
-.hero{
-    min-height:100vh;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-
-    text-align:center;
-
-    padding:150px 20px 80px;
-}
-
-.foto{
-    width:180px;
-    height:180px;
-    border-radius:50%;
-    object-fit:cover;
-
-    border:3px solid #00f7ff;
-
-    box-shadow:0 0 30px #00f7ff;
-
-    margin-bottom:30px;
-}
-
-.hero h1{
-    font-size:70px;
-    max-width:900px;
-    line-height:1.1;
-
-    background:linear-gradient(90deg,#00f7ff,#ff00c8);
-    -webkit-background-clip:text;
-    color:transparent;
-}
-
-.hero p{
-    margin-top:25px;
-    max-width:750px;
-    font-size:20px;
-    opacity:0.85;
-    line-height:1.7;
-}
-
-.botoes{
-    display:flex;
-    gap:20px;
-    margin-top:40px;
-    flex-wrap:wrap;
-}
-
-.btn{
-    padding:15px 35px;
-    border-radius:12px;
-    border:2px solid #00f7ff;
-    background:transparent;
-    color:#00f7ff;
-    text-decoration:none;
-    font-weight:600;
-    transition:0.4s;
-}
-
-.btn:hover{
-    background:#00f7ff;
-    color:black;
-    transform:translateY(-5px);
-    box-shadow:0 0 25px #00f7ff;
-}
-
-.btn2{
-    border:2px solid #ff00c8;
-    color:#ff00c8;
-}
-
-.btn2:hover{
-    background:#ff00c8;
-    color:white;
-    box-shadow:0 0 25px #ff00c8;
-}
-
-/* ===== SECTIONS ===== */
-
-section{
-    padding:120px 10%;
-}
-
-.titulo{
-    text-align:center;
-    font-size:45px;
-    color:#00f7ff;
-    margin-bottom:60px;
-}
-
-/* ===== SOBRE ===== */
-
-.sobre{
-    text-align:center;
-}
-
-.sobre p{
-    max-width:950px;
-    margin:auto;
-    line-height:2;
-    opacity:0.9;
-    font-size:18px;
-}
-
-/* ===== SKILLS ===== */
-
-.skills-box{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:20px;
-}
-
-.skill{
-    padding:15px 30px;
-    border-radius:12px;
-
-    background:rgba(255,255,255,0.05);
-
-    border:1px solid rgba(0,247,255,0.2);
-
-    transition:0.3s;
-}
-
-.skill:hover{
-    background:#00f7ff;
-    color:black;
-    transform:translateY(-5px);
-    box-shadow:0 0 20px #00f7ff;
-}
-
-/* ===== CARDS ===== */
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:30px;
-}
-
-.card{
-    background:rgba(255,255,255,0.05);
-
-    border:1px solid rgba(0,247,255,0.15);
-
-    backdrop-filter:blur(10px);
-
-    padding:30px;
-
-    border-radius:20px;
-
-    transition:0.5s;
-
-    opacity:0;
-    transform:translateY(50px);
-}
-
-.card.active{
-    opacity:1;
-    transform:translateY(0);
-}
-
-.card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 0 30px rgba(0,247,255,0.4);
-}
-
-.card img{
-    width:100%;
-    border-radius:15px;
-    margin-bottom:20px;
-}
-
-.card h3{
-    color:#00f7ff;
-    margin-bottom:15px;
-    font-size:24px;
-}
-
-.card p{
-    line-height:1.7;
-    opacity:0.85;
-}
-
-.card a{
+  :root{
+    --bg: #FAFAF8;
+    --bg-alt: #F2F1EC;
+    --ink: #14161B;
+    --ink-soft: #565A63;
+    --accent: #2D5DF0;
+    --accent-soft: #E9EEFF;
+    --line: #E4E3DC;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a { color:inherit; text-decoration:none; }
+
+  .wrap{ max-width:1040px; margin:0 auto; padding:0 28px; }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,248,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .logo{
+    font-family:var(--mono); font-weight:600; font-size:15px;
+    letter-spacing:0.02em;
+  }
+  .logo span{ color:var(--accent); }
+  .navlinks{ display:flex; gap:32px; }
+  .navlinks a{
+    font-family:var(--mono); font-size:13px; color:var(--ink-soft);
+    transition:color .2s ease;
+  }
+  .navlinks a:hover{ color:var(--accent); }
+  .nav-cta{
+    font-family:var(--mono); font-size:13px; padding:9px 16px;
+    border:1px solid var(--ink); border-radius:6px;
+    transition:all .2s ease;
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--bg); }
+
+  /* HERO */
+  .hero{ padding:96px 0 84px; }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--accent);
+    display:flex; align-items:center; gap:8px; margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:''; width:8px; height:8px; border-radius:50%;
+    background:var(--accent); display:inline-block;
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+  @media (prefers-reduced-motion: reduce){ .eyebrow::before{ animation:none; } }
+
+  h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(38px, 5vw, 56px); line-height:1.08;
+    letter-spacing:-0.01em; margin-bottom:22px;
+  }
+  h1 .accent{ color:var(--accent); }
+
+  .hero-bio{
+    font-size:16.5px; color:var(--ink-soft); max-width:480px; margin-bottom:32px;
+  }
+
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{
+    font-family:var(--mono); font-size:14px; padding:13px 22px;
+    background:var(--ink); color:var(--bg); border-radius:7px;
+    transition:transform .18s ease, background .18s ease;
     display:inline-block;
-    margin-top:20px;
-    color:#00f7ff;
-    text-decoration:none;
-}
+  }
+  .btn-primary:hover{ background:var(--accent); transform:translateY(-2px); }
+  .btn-secondary{
+    font-family:var(--mono); font-size:14px; padding:13px 22px;
+    border:1px solid var(--line); border-radius:7px;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .btn-secondary:hover{ border-color:var(--ink); transform:translateY(-2px); }
 
-/* ===== ESTATISTICAS ===== */
+  /* CODE CARD — signature element */
+  .code-card{
+    background:var(--ink); color:#E8E9EE; border-radius:12px;
+    font-family:var(--mono); font-size:13.5px;
+    box-shadow:0 20px 50px -20px rgba(20,22,27,0.35);
+    overflow:hidden;
+  }
+  .code-head{
+    display:flex; gap:7px; padding:14px 16px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .code-dot{ width:10px; height:10px; border-radius:50%; }
+  .code-dot:nth-child(1){ background:#FF5F57; }
+  .code-dot:nth-child(2){ background:#FEBC2E; }
+  .code-dot:nth-child(3){ background:#28C840; }
+  .code-body{ padding:22px 20px; }
+  .code-body .k{ color:#8AB4FF; }
+  .code-body .s{ color:#9EE6A0; }
+  .code-body .c{ color:#6B7280; }
+  .code-body .p{ color:#E8E9EE; }
+  .code-body div{ margin-bottom:4px; white-space:pre; }
 
-.estatisticas{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:30px;
-}
+  /* SECTIONS */
+  section{ padding:76px 0; border-top:1px solid var(--line); }
+  .section-head{ margin-bottom:44px; }
+  .section-num{
+    font-family:var(--mono); font-size:13px; color:var(--accent); margin-bottom:10px;
+    display:block;
+  }
+  h2{
+    font-family:var(--display); font-weight:600; font-size:clamp(26px,3vw,34px);
+    letter-spacing:-0.01em;
+  }
+  .section-sub{ color:var(--ink-soft); margin-top:10px; max-width:520px; }
 
-.numero{
-    text-align:center;
-    padding:40px;
+  /* ABOUT */
+  .about-body{ max-width:640px; font-size:16px; color:var(--ink-soft); }
+  .about-body strong{ color:var(--ink); font-weight:600; }
 
-    background:rgba(255,255,255,0.05);
+  /* SKILLS */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+  }
+  .skill-card{
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:10px;
+    padding:20px 18px;
+  }
+  .skill-name{
+    font-family:var(--display); font-weight:600; font-size:16px; margin-bottom:8px;
+  }
+  .skill-bar{
+    height:5px; background:var(--line); border-radius:99px; overflow:hidden; margin-bottom:8px;
+  }
+  .skill-fill{ height:100%; background:var(--accent); border-radius:99px; }
+  .skill-note{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); }
 
-    border-radius:20px;
+  /* PROJECT */
+  .project-card{
+    border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    background:var(--bg-alt);
+  }
+  .project-top{
+    padding:32px 32px 0;
+  }
+  .project-tag{
+    font-family:var(--mono); font-size:12px; color:var(--accent);
+    background:var(--accent-soft); display:inline-block; padding:5px 10px;
+    border-radius:6px; margin-bottom:16px;
+  }
+  .project-title{
+    font-family:var(--display); font-weight:700; font-size:26px; margin-bottom:12px;
+  }
+  .project-desc{ color:var(--ink-soft); max-width:560px; margin-bottom:20px; }
+  .stack-list{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
+  .stack-pill{
+    font-family:var(--mono); font-size:12px; padding:6px 12px;
+    border:1px solid var(--line); border-radius:99px; background:var(--bg);
+  }
+  .project-links{ display:flex; gap:16px; padding-bottom:0; }
+  .project-link{
+    font-family:var(--mono); font-size:13.5px; color:var(--ink);
+    border-bottom:1px solid var(--ink); padding-bottom:2px;
+  }
+  .project-link:hover{ color:var(--accent); border-color:var(--accent); }
+  .browser-frame{
+    margin-top:26px; background:var(--bg); border-top:1px solid var(--line);
+    padding:18px 32px 32px;
+  }
+  .browser-bar{
+    display:flex; align-items:center; gap:8px; padding:10px 14px;
+    background:#EFEEE8; border-radius:8px 8px 0 0; border:1px solid var(--line); border-bottom:none;
+  }
+  .browser-dot{ width:8px; height:8px; border-radius:50%; background:#D8D6CE; }
+  .browser-url{
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin-left:8px;
+  }
+  iframe{
+    width:100%; height:340px; border:1px solid var(--line); border-top:none;
+    border-radius:0 0 8px 8px; display:block;
+  }
 
-    border:1px solid rgba(0,247,255,0.2);
-}
+  /* CONTACT */
+  .contact-inner{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:32px;
+  }
+  .contact-big{
+    font-family:var(--display); font-weight:700; font-size:clamp(30px,4.5vw,46px);
+    line-height:1.15; max-width:560px;
+  }
+  .contact-big .accent{ color:var(--accent); }
+  .contact-links{ display:flex; flex-direction:column; gap:10px; align-items:flex-end; }
+  .contact-links a{
+    font-family:var(--mono); font-size:14.5px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .contact-links a:hover{ color:var(--accent); }
 
-.numero h2{
-    color:#00f7ff;
-    font-size:50px;
-}
+  footer{
+    border-top:1px solid var(--line); padding:26px 0;
+    font-family:var(--mono); font-size:12px; color:var(--ink-soft);
+    display:flex; justify-content:space-between;
+  }
 
-.numero p{
-    margin-top:10px;
-    opacity:0.8;
-}
+  /* REVEAL */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
 
-/* ===== REDES ===== */
+  /* RESPONSIVE */
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:repeat(2,1fr); }
+    .navlinks{ display:none; }
+    .contact-inner{ flex-direction:column; align-items:flex-start; }
+    .contact-links{ align-items:flex-start; }
+  }
 
-.redes{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    margin-top:40px;
-    flex-wrap:wrap;
-}
-
-.redes a{
-    width:60px;
-    height:60px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border-radius:50%;
-
-    background:rgba(255,255,255,0.05);
-
-    border:1px solid rgba(0,247,255,0.2);
-
-    color:#00f7ff;
-
-    font-size:24px;
-
-    transition:0.4s;
-}
-
-.redes a:hover{
-    transform:translateY(-5px) scale(1.1);
-    background:#00f7ff;
-    color:black;
-    box-shadow:0 0 25px #00f7ff;
-}
-
-/* ===== CONTATO ===== */
-
-.formulario{
-    max-width:700px;
-    margin:auto;
-}
-
-input,
-textarea{
-    width:100%;
-    padding:16px;
-
-    margin-top:20px;
-
-    background:#111;
-
-    border:none;
-
-    border-radius:12px;
-
-    color:white;
-
-    border:1px solid rgba(255,255,255,0.08);
-
-    outline:none;
-}
-
-textarea{
-    resize:none;
-}
-
-input:focus,
-textarea:focus{
-    border:1px solid #00f7ff;
-    box-shadow:0 0 15px rgba(0,247,255,0.3);
-}
-
-/* ===== FOOTER ===== */
-
-footer{
-    text-align:center;
-    padding:35px;
-    background:black;
-    margin-top:80px;
-}
-
-footer p{
-    opacity:0.7;
-}
-
-/* ===== RESPONSIVO ===== */
-
-@media(max-width:900px){
-
-    .hero h1{
-        font-size:48px;
-    }
-
-    section{
-        padding:100px 5%;
-    }
-
-    header{
-        padding:20px 5%;
-    }
-
-}
-
-@media(max-width:768px){
-
-    header{
-        flex-direction:column;
-        gap:20px;
-    }
-
-    nav{
-        flex-wrap:wrap;
-        justify-content:center;
-    }
-
-    .hero{
-        padding-top:200px;
-    }
-
-    .hero h1{
-        font-size:38px;
-    }
-
-    .hero p{
-        font-size:17px;
-    }
-
-    .titulo{
-        font-size:34px;
-    }
-
-    .botoes{
-        justify-content:center;
-    }
-
-}
-
-@media(max-width:480px){
-
-    .hero h1{
-        font-size:30px;
-    }
-
-    .btn{
-        width:100%;
-    }
-
-}
-
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
 </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
-
 <header>
-
-<div class="logo">Felipe.dev</div>
-
-<nav>
-<a href="#sobre">Sobre</a>
-<a href="#skills">Skills</a>
-<a href="#projetos">Projetos</a>
-<a href="#servicos">Serviços</a>
-<a href="#contato">Contato</a>
-</nav>
-
+  <nav class="wrap">
+    <div class="logo">felipe<span>.dev</span></div>
+    <div class="navlinks">
+      <a href="#sobre">sobre</a>
+      <a href="#skills">skills</a>
+      <a href="#projeto">projeto</a>
+      <a href="#contato">contato</a>
+    </div>
+    <a class="nav-cta" href="#contato">Contato</a>
+  </nav>
 </header>
 
-<!-- HERO -->
-
 <section class="hero">
-
-<img src="eu.jpeg"
-class="foto">
-
-<h1>
-Desenvolvedor Web Criando Experiências Futuristas
-</h1>
-
-<p>
-Criando interfaces modernas, responsivas e experiências digitais
-criativas utilizando HTML, CSS e JavaScript.
-</p>
-
-<div class="botoes">
-
-<a href="#projetos" class="btn">
-Ver Projetos
-</a>
-
-<a href="curriculo.pdf" download class="btn btn2">
-Baixar CV
-</a>
-
-</div>
-
-<div class="redes">
-
-<!-- <a href="#"><i class="fab fa-github"></i></a>
-
-<a href="#"><i class="fab fa-linkedin"></i></a>
-
-<a href="#"><i class="fab fa-instagram"></i></a> -->
-
-</div>
-
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">disponível para novos projetos</div>
+      <h1>Felipe Gonçalves,<br>desenvolvedor <span class="accent">Front-End</span></h1>
+      <p class="hero-bio">
+        Construo sites modernos, responsivos e com interfaces intuitivas — transformando ideias
+        em experiências digitais funcionais, com foco em desempenho, usabilidade e código limpo.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#projeto">Ver projeto</a>
+        <a class="btn-secondary" href="mailto:felipegmortiz@gmail.com" onclick="return copyEmailFallback(event)">Falar comigo</a>
+      </div>
+    </div>
+    <div class="code-card">
+      <div class="code-head">
+        <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+      </div>
+      <div class="code-body">
+        <div><span class="k">const</span> <span class="p">dev</span> = {</div>
+        <div>&nbsp;&nbsp;<span class="p">nome:</span> <span class="s">"Felipe Gonçalves"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="p">foco:</span> <span class="s">"Front-End"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="p">stack:</span> [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>],</div>
+        <div>&nbsp;&nbsp;<span class="p">aprendendo:</span> [<span class="s">"Python"</span>],</div>
+        <div>&nbsp;&nbsp;<span class="p">status:</span> <span class="s">"open_to_work"</span> <span class="c">// true</span></div>
+        <div>};</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- SOBRE -->
-
-<section id="sobre" class="sobre">
-
-<h2 class="titulo">Sobre Mim</h2>
-
-<p>
-Olá! Me chamo Felipe e atualmente estudo Desenvolvimento Web.
-Sou apaixonado por tecnologia, design moderno e interfaces futuristas.
-
-Tenho experiência com HTML, CSS e JavaScript,
-criando sites responsivos, modernos e funcionais.
-
-Meu objetivo é conquistar minha primeira oportunidade
-como Desenvolvedor Web e evoluir constantemente
-na área da tecnologia.
-</p>
-
+<section id="sobre">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">01 · sobre</span>
+      <h2>Quem constrói o código</h2>
+    </div>
+    <p class="about-body reveal">
+      Sou desenvolvedor <strong>Front-End</strong>, focado na criação de sites modernos, responsivos
+      e com interfaces intuitivas. Busco transformar ideias em experiências digitais funcionais,
+      priorizando <strong>desempenho</strong>, <strong>usabilidade</strong> e código de qualidade.
+      Estou sempre aprimorando minhas habilidades e acompanhando as melhores práticas do
+      desenvolvimento web.
+    </p>
+  </div>
 </section>
-
-<!-- SKILLS -->
 
 <section id="skills">
-
-<h2 class="titulo">Skills</h2>
-
-<div class="skills-box">
-
-<div class="skill">HTML5</div>
-<div class="skill">CSS3</div>
-<div class="skill">JavaScript</div>
-<div class="skill">Responsividade</div>
-<div class="skill">UI Design</div>
-<div class="skill">GitHub</div>
-<div class="skill">Animações</div>
-<div class="skill">Landing Pages</div>
-
-</div>
-
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">02 · skills</span>
+      <h2>Ferramentas de trabalho</h2>
+      <p class="section-sub">Tecnologias que uso no dia a dia para construir interfaces.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-name">HTML</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+        <div class="skill-note">estrutura semântica</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-name">CSS</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+        <div class="skill-note">layout &amp; responsividade</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        <div class="skill-note">interatividade</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-name">Python</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:30%"></div></div>
+        <div class="skill-note">em aprendizado</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ESTATISTICAS -->
-
-<section>
-
-<h2 class="titulo">Estatísticas</h2>
-
-<div class="estatisticas">
-
-<div class="numero">
-<h2>10+</h2>
-<p>Projetos Criados</p>
-</div>
-
-<div class="numero">
-<h2>100%</h2>
-<p>Responsivos</p>
-</div>
-
-<div class="numero">
-<h2>24h</h2>
-<p>Dedicação aos Estudos</p>
-</div>
-
-</div>
-
+<section id="projeto">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">03 · projeto</span>
+      <h2>Trabalho em destaque</h2>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-top">
+        <span class="project-tag">projeto real · cliente</span>
+        <div class="project-title">Arts VM — Uniformes Profissionais</div>
+        <p class="project-desc">
+          Site institucional para uma confecção de uniformes, com apresentação de produtos,
+          diferenciais da empresa e fluxo de contato para orçamento. Construído do zero com
+          foco em um layout limpo e responsivo.
+        </p>
+        <div class="stack-list">
+          <span class="stack-pill">HTML</span>
+          <span class="stack-pill">CSS</span>
+          <span class="stack-pill">JavaScript</span>
+        </div>
+        <div class="project-links">
+          <a class="project-link" href="https://felipe1910go.github.io/ARTS-VM-novo/" target="_blank" rel="noopener">Ver site ao vivo →</a>
+        </div>
+      </div>
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <span class="browser-url">felipe1910go.github.io/ARTS-VM-novo</span>
+        </div>
+        <iframe src="https://felipe1910go.github.io/ARTS-VM-novo/" title="Preview do projeto Arts VM" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
 </section>
-
-<!-- PROJETOS -->
-
-<section id="projetos">
-
-<h2 class="titulo">Projetos</h2>
-
-<div class="grid">
-
-<div class="card">
-
-<img src="https://picsum.photos/500/300">
-
-<h3>Loja Virtual</h3>
-
-<p>
-Loja virtual moderna com visual cyberpunk
-e layout totalmente responsivo.
-</p>
-
-<a href="https://felipe1910go.github.io/ARTS-VM-novo/"
-target="_blank">
-Ver Projeto →
-</a>
-
-</div>
-
-<div class="card">
-
-<img src="https://picsum.photos/501/300">
-
-<h3>Landing Page</h3>
-
-<p>
-Landing page moderna focada em design,
-performance e experiência do usuário.
-</p>
-
-<a href="#">
-Ver Projeto →
-</a>
-
-</div>
-
-<div class="card">
-
-<img src="https://picsum.photos/502/300">
-
-<h3>Calculadora JS</h3>
-
-<p>
-Calculadora funcional criada utilizando
-HTML, CSS e JavaScript.
-</p>
-
-<a href="https://felipe1910go.github.io/calculadora/">
-Ver Projeto →
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- SERVIÇOS -->
-
-<section id="servicos">
-
-<h2 class="titulo">Serviços</h2>
-
-<div class="grid">
-
-<div class="card">
-
-<h3>Criação de Sites</h3>
-
-<p>
-Desenvolvimento de sites modernos,
-responsivos e profissionais.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Landing Pages</h3>
-
-<p>
-Páginas focadas em conversão e
-visual moderno.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>UI Design</h3>
-
-<p>
-Criação de interfaces modernas
-e intuitivas.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- CONTATO -->
 
 <section id="contato">
-
-<h2 class="titulo">Contato</h2>
-
-<form
-class="formulario"
-action="https://formsubmit.co/felipegmortiz@gmail.com"
-method="POST">
-
-<input
-type="text"
-name="nome"
-placeholder="Seu nome"
-required>
-
-<input
-type="email"
-name="email"
-placeholder="Seu email"
-required>
-
-<textarea
-rows="6"
-name="mensagem"
-placeholder="Sua mensagem"
-required></textarea>
-
-<input type="hidden"
-name="_captcha"
-value="false">
-
-<button class="btn" type="submit">
-Enviar Mensagem
-</button>
-
-</form>
-
+  <div class="wrap contact-inner">
+    <div class="contact-big reveal">
+      Vamos construir a <span class="accent">próxima interface</span> juntos?
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:felipegmortiz@gmail.com" onclick="return copyEmailFallback(event)">felipegmortiz@gmail.com</a>
+      <a href="#" id="copyEmailBtn" onclick="copyEmail(event)">copiar e-mail</a>
+      <a href="https://github.com/felipe1910go" target="_blank" rel="noopener">github.com/felipe1910go</a>
+    </div>
+  </div>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
-
-<p>
-© 2026 Felipe.dev | Todos os direitos reservados
-</p>
-
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%;">
+    <span>© 2026 Felipe Gonçalves</span>
+    <span>construído com HTML, CSS &amp; JS</span>
+  </div>
 </footer>
 
-<!-- SCRIPT -->
-
 <script>
-
-/* ===== SCROLL REVEAL ===== */
-
-const cards = document.querySelectorAll('.card');
-
-window.addEventListener('scroll', revelar);
-
-function revelar(){
-
-    cards.forEach(card => {
-
-        const windowHeight = window.innerHeight;
-
-        const cardTop =
-        card.getBoundingClientRect().top;
-
-        if(cardTop < windowHeight - 100){
-
-            card.classList.add('active');
-
-        }
-
+  function copyEmail(e){
+    e.preventDefault();
+    const email = 'felipegmortiz@gmail.com';
+    navigator.clipboard.writeText(email).then(() => {
+      const btn = document.getElementById('copyEmailBtn');
+      const original = btn.textContent;
+      btn.textContent = 'e-mail copiado!';
+      setTimeout(() => { btn.textContent = original; }, 2000);
+    }).catch(() => {
+      alert('E-mail: ' + email);
     });
+  }
 
-}
+  function copyEmailFallback(e){
+    // deixa o mailto: tentar abrir normalmente; sem preventDefault aqui
+    return true;
+  }
 
-revelar();
-
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
 </script>
 
 </body>
